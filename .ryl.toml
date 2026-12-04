@@ -11,8 +11,6 @@ quote-style = "preserve"
 
 [lint.rules]
 anchors = "enable"
-braces = "enable"
-brackets = "enable"
 colons = "enable"
 commas = "enable"
 hyphens = "enable"
@@ -20,6 +18,18 @@ key-duplicates = "enable"
 new-line-at-end-of-file = "enable"
 new-lines = "enable"
 trailing-spaces = "enable"
+
+[lint.rules.braces]
+min-spaces-inside = 1
+max-spaces-inside = 1
+min-spaces-inside-empty = 0
+max-spaces-inside-empty = 0
+
+[lint.rules.brackets]
+min-spaces-inside = 1
+max-spaces-inside = 1
+min-spaces-inside-empty = 0
+max-spaces-inside-empty = 0
 
 [lint.rules.document-end]
 present = false
