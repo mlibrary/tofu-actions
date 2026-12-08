@@ -3,4 +3,24 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/lint.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'crate-ci/typos@v1.53.0'
+        - 'owenlamont/ryl-action@v0.30.0'
     '.github/workflows/release.yaml': []
+dependencies:
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
+        owner_id: 44036562
+        repo_id: 197814629
+    'crate-ci/typos@v1.53.0':
+        ref: 'v1.53.0'
+        commit: 'sha1-530a344fe896d73d3051f14d9985d10463c95fba'
+        owner_id: 36412122
+        repo_id: 181782286
+    'owenlamont/ryl-action@v0.30.0':
+        ref: 'v0.30.0'
+        commit: 'sha1-dcde2372477893a97407839dfa0576b6d9ebf0bd'
+        owner_id: 12672027
+        repo_id: 1438452159

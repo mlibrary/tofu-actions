@@ -1,0 +1,28 @@
+name: Lint
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: {}
+jobs:
+  ryl:
+    name: Lint
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+      with: { persist-credentials: false }
+    - parallel:
+      - name: Lint YAML files
+        uses: owenlamont/ryl-action@v0.30.0
+      - name: Check .yaml file extension
+        run: |
+          files=$(git ls-files '*.yml')
+          if [ -n "$files" ]; then
+            echo "::error::Use the .yaml extension instead of .yml for: $files"
+            exit 1
+          fi
+      - name: Spell Check
+        uses: crate-ci/typos@v1.53.0
+        env: { CLICOLOR_FORCE: 1 }
