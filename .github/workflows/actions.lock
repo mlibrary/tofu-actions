@@ -8,6 +8,8 @@ workflows:
         - 'crate-ci/typos@v1.53.0'
         - 'owenlamont/ryl-action@v0.30.0'
     '.github/workflows/release.yaml': []
+    '.github/workflows/test.yaml':
+        - 'jaxxstorm/action-install-gh-release@v4.0.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -19,6 +21,11 @@ dependencies:
         commit: 'sha1-530a344fe896d73d3051f14d9985d10463c95fba'
         owner_id: 36412122
         repo_id: 181782286
+    'jaxxstorm/action-install-gh-release@v4.0.0':
+        ref: 'v4.0.0'
+        commit: 'sha1-b82b2052fdf822192f2119b7e289a6f63e668bc8'
+        owner_id: 1622940
+        repo_id: 265029375
     'owenlamont/ryl-action@v0.30.0':
         ref: 'v0.30.0'
         commit: 'sha1-dcde2372477893a97407839dfa0576b6d9ebf0bd'

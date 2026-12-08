@@ -1,0 +1,26 @@
+name: Test
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: {}
+jobs:
+  test:
+    name: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        runner:
+        - macos-latest
+        - ubuntu-24.04
+        - ubuntu-26.04
+        - ubuntu-26.04-arm
+        - ubuntu-slim
+    runs-on: ${{ matrix.runner }}
+    steps:
+    - name: Install OpenTofu and Terramate
+      uses: $/install-tools
+    - name: Verify OpenTofu
+      run: tofu version
+    - name: Verify Terramate
+      run: terramate version
