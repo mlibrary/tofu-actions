@@ -1,0 +1,37 @@
+name: Tofu Test
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  fmt:
+    name: Check tofu and terramate formatting
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - name: Install tools
+      uses: $/install-tools
+    - name: Check Terramate formatting
+      run: terramate fmt --detailed-exit-code
+    - name: Check OpenTofu formatting
+      run: tofu fmt --check --recursive --diff
+    - name: Check Terramate generated files
+      run: terramate generate --detailed-exit-code
+  test:
+    name: Test
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - name: Install tools
+      uses: $/install-tools
+    - name: Run `tofu test`
+      run: terramate run --tags test --disable-safeguards=git -- tofu test
