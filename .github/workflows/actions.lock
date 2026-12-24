@@ -10,6 +10,9 @@ workflows:
     '.github/workflows/release.yaml': []
     '.github/workflows/test.yaml':
         - 'jaxxstorm/action-install-gh-release@v4.0.0'
+    '.github/workflows/tofu-test.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'jaxxstorm/action-install-gh-release@v4.0.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
