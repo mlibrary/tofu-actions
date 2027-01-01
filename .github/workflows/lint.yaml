@@ -15,7 +15,7 @@ jobs:
       with: { persist-credentials: false }
     - parallel:
       - name: Lint YAML files
-        uses: owenlamont/ryl-action@v0.30.0
+        uses: owenlamont/ryl-action@v0.31.0
       - name: Check .yaml file extension
         run: |
           files=$(git ls-files '*.yml')
