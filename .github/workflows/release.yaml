@@ -4,9 +4,10 @@ on:
 permissions: {}
 jobs:
   release:
+    name: Release
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
     - name: Release
       env:
