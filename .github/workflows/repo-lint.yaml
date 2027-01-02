@@ -1,0 +1,11 @@
+name: Repo Lint
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: {}
+jobs:
+  lint:
+    name: Lint
+    permissions:
+      contents: read
+    uses: mlibrary/workflows/.github/workflows/lint.yaml@v0.9.0
